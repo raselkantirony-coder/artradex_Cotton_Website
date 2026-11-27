@@ -1,0 +1,46 @@
+/* V4 QA: independent navigation indicator, adaptive header, responsive and motion safeguards. */
+:root{--header-offset:115px;--nav-accent:#c81d2c;--qa-ease:cubic-bezier(.22,.8,.24,1)}
+html{scroll-padding-top:calc(var(--header-offset) + 12px)}
+#hdr{z-index:1040;transition:box-shadow .25s ease}
+#nav .container{min-width:0;gap:.25rem}
+#nav .navbar-brand{flex:none;min-width:0;margin-right:.6rem}
+#nav .navbar-toggler{flex:none;min-width:44px;min-height:44px;padding:.3rem .5rem;border-radius:7px;color:#10274a}
+#nav .navbar-toggler-icon{filter:none}
+#nav .navbar-nav{gap:3px;min-width:0}
+#nav .nav-item{min-width:0;position:relative}
+#nav .nav-link{display:flex;align-items:center;justify-content:flex-start;gap:.4rem;white-space:nowrap;min-height:44px;border-radius:6px;padding:.65rem .65rem!important;line-height:1.25;transition:color .2s,background-color .2s;box-shadow:none}
+#nav .nav-link::before{content:none!important}
+#nav .nav-link:not(.dropdown-toggle)::after{content:none!important}
+#nav .dropdown-toggle::after{content:"";position:static;flex:none;display:inline-block;width:0!important;height:0!important;min-width:0;border-top:.28em solid currentColor;border-right:.28em solid transparent;border-bottom:0;border-left:.28em solid transparent;margin:0 0 0 .1rem;background:none!important;transform:none;transition:transform .18s;vertical-align:0}
+#nav .dropdown-toggle[aria-expanded=true]::after{transform:rotate(180deg)}
+#nav .nav-link:hover,#nav .nav-link:focus-visible,#nav .nav-link.show{background:#f2f5f8;color:#10274a!important}
+#nav .nav-link.active{background:#fbeff0;color:#aa1524!important;box-shadow:inset 0 -2px #c81d2c}
+#nav .nav-item .btn{white-space:nowrap;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:.9rem;padding:.65rem 1rem;transform:none}
+#nav .dropdown-menu{min-width:min(248px,calc(100vw - 28px));max-width:calc(100vw - 28px);padding:6px;border:1px solid #dce3ea;border-radius:10px;box-shadow:0 14px 40px #07182f23;background:#fff;margin-top:5px;overflow-wrap:anywhere}
+#nav .dropdown-menu.show{animation:qa-menu .2s var(--qa-ease) both}
+#nav .dropdown-item{display:flex;align-items:center;min-height:44px;line-height:1.3;border-radius:5px;padding:.65rem .8rem;color:#203954}
+#nav .dropdown-item:hover,#nav .dropdown-item:focus{background:#eef2f7;color:#10274a}
+#nav .dropdown-item.active{background:#fbeff0;color:#aa1524;box-shadow:inset 3px 0 #c81d2c}
+@keyframes qa-menu{from{opacity:.4;translate:0 -5px}to{opacity:1;translate:0 0}}
+@media(min-width:1200px){#nav .navbar-collapse{overflow:visible;padding:0}#nav .navbar-nav{flex-wrap:nowrap}#nav .nav-item:last-child{margin-left:.5rem!important}#nav .dropdown-menu{max-height:calc(100dvh - var(--header-offset) - 20px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:1199.98px){#nav .navbar-collapse{max-height:calc(100dvh - 110px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:.5rem .2rem .7rem;scrollbar-gutter:stable}#nav .navbar-nav{gap:4px}#nav .nav-link{justify-content:space-between;white-space:normal;padding:.7rem .8rem!important}#nav .dropdown-menu{min-width:0;max-width:100%;margin:4px 0 8px;box-shadow:none;background:#f6f8fa}#nav .nav-item .btn{width:100%;white-space:normal}#nav .nav-link.active{box-shadow:inset 3px 0 #c81d2c}}
+@media(max-width:359px){#nav .navbar-brand{gap:.25rem;margin-right:.15rem}#nav .navbar-brand img,#hdr.scrolled #nav .navbar-brand img{width:50px;height:36px}#nav .brand-word{font-size:.76rem}#nav .brand-word small{font-size:.46rem;letter-spacing:.045em}#nav .navbar-toggler{padding:.25rem .35rem}#nav .container{padding-inline:10px}}
+@media(max-height:450px) and (max-width:1199.98px){#nav .navbar-collapse{max-height:calc(100dvh - 76px)}.topbar{display:none!important}#nav{padding:.35rem 0}}
+/* Keep the floating shortcuts away from initial hero actions and compact layouts. */
+.wa{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}html.qa-scrolled .wa{visibility:visible;opacity:1;pointer-events:auto}.totop{visibility:hidden}.totop.show{visibility:visible}
+@media(max-width:767px){html.qa-scrolled .wa{display:none}.totop{right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:44px;height:44px}footer{padding-bottom:4rem}.lane .col{min-width:0}.hero .lane{margin-top:1.5rem}}
+/* Prevent excessively narrow internal columns / long tokens from breaking layouts. */
+main,section,.container,.row>*{min-width:0}.btn,.form-control,.form-select,.dropdown-item,footer a,.stage-description,.stage-tags li,.profile dd{overflow-wrap:anywhere}.hero .hero-in,.hero-map,.stage-detail>*,.enq fieldset{min-width:0}.enq fieldset{max-width:100%}.stage-controls button,.journey-tab,.stage-select{min-height:44px}.stage-detail{overflow-wrap:anywhere}.journey-dashboard,.journey-card{scroll-margin-top:calc(var(--header-offset) + 16px)}
+@media(max-width:767px){.hero{padding-top:calc(var(--header-offset) + 2rem);padding-bottom:2.5rem}.phead{padding-top:calc(var(--header-offset) + 2.5rem)}.hero .lane{position:relative;bottom:auto}.hero h1{font-size:clamp(2.5rem,10.5vw,3.65rem)}.hero .btn{max-width:100%}.stage-detail{grid-template-columns:minmax(0,36px) minmax(0,1fr)}}
+@media(min-width:768px) and (max-width:991px){.hero{padding-top:calc(var(--header-offset) + 2.5rem);padding-bottom:2rem}.hero .lane{position:relative;margin-top:2rem}.phead{padding-top:calc(var(--header-offset) + 3rem)}}
+@media(min-width:992px) and (min-height:900px){.journey-dashboard{top:calc(var(--header-offset) + 12px)}}
+@media(min-width:1920px){.container{max-width:1480px}.hero .hero-wrap{gap:72px}.hero h1{font-size:clamp(5rem,4vw,6.5rem)}.hero .lead{font-size:1.16rem}.sec{padding-block:6rem}}
+/* Rich but bounded motion: do not move hit areas or hide content when scripts fail. */
+.qa-ambient-off,.qa-ambient-off *,.qa-ambient-off::before,.qa-ambient-off::after,.qa-ambient-off *::before,.qa-ambient-off *::after{animation-play-state:paused!important}
+.trade-map .map-vessel{filter:drop-shadow(0 2px 3px #020c19a6)}.trade-map .sea-flow{animation-duration:2.5s}.journey-card.is-current{transition:background .35s,border-color .35s,box-shadow .35s}.motion-paused .hero .hero-in,.motion-paused .hero .scene>.boll,.motion-paused .hero .shipwrap,.motion-paused .phead .pscene .g,.motion-paused .phead .pscene .boll,.motion-paused .phead .pscene .w1{animation:none!important}.motion-paused .stage-detail{opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){#nav .dropdown-menu.show,.hero .hero-in,.hero .scene>.boll,.hero .shipwrap,.phead .pscene .g,.phead .pscene .boll,.phead .pscene .w1{animation:none!important}.stage-detail{opacity:1!important;transform:none!important}}
+@media print{#hdr,.wa,.totop{display:none!important}}
+/* Match Bootstrap gutter to container padding on narrow viewports. */
+@media(max-width:575.98px){.container>.row.g-5,.container>.row.gx-5{--bs-gutter-x:1.5rem}}
+.phead{isolation:isolate}.phead .pscene{pointer-events:none;z-index:0;opacity:.48}.phead>.container{z-index:2}.phead .pscene .boll{opacity:.34}.phead .pscene .g{opacity:.42}
+@media(max-width:767px){.phead .pscene{opacity:.3}.phead .pscene .boll{opacity:.2}.phead h1{overflow-wrap:anywhere}.phead p{font-size:1rem}.phead .v3-breadcrumb{font-size:.72rem}}
